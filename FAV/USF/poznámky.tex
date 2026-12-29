@@ -1,0 +1,601 @@
+\documentclass[10pt, a4paper]{article}
+
+\usepackage[a4paper, margin=1.8cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[czech]{babel}
+\usepackage{lmodern}
+
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{babel, arrows.meta, calc, patterns, positioning}
+\usepackage[hidelinks]{hyperref}
+
+\setlist[itemize]{nosep, leftmargin=1.5em, itemsep=2pt, label=-}
+\setlist[enumerate]{nosep, leftmargin=1.5em, itemsep=2pt}
+
+\definecolor{accent}{RGB}{30, 80, 140}
+\definecolor{warnbg}{RGB}{255, 248, 235}
+\definecolor{warnframe}{RGB}{200, 130, 30}
+\definecolor{ctxbg}{RGB}{244, 247, 251}
+
+\newtcolorbox{klicove}[1][]{
+  colback=accent!5,
+  colframe=accent!75!black,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+
+\newtcolorbox{pozor}[1][Chyták / Pozor u testu]{
+  colback=warnbg,
+  colframe=warnframe,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.6pt,
+  arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+
+\newtcolorbox{kontext}[1][Kontext a vysvětlení]{
+  colback=ctxbg,
+  colframe=black!25,
+  fonttitle=\bfseries\small,
+  coltitle=black!80,
+  title={#1},
+  boxrule=0.5pt,
+  arc=2pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+
+\title{\textbf{KMT/USF -- Úvod do studia fyziky}\\ \large Rozšířené zkouškové okruhy s kontextem a schématy}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-1.8em}
+
+\begin{klicove}[Formát zkoušky]
+  30 testových otázek, 4 možnosti (vždy právě 1 správně), 40--45 min čistého času, povolena pouze kalkulačka.
+  Za správnou odpověď $+1$ bod, za chybnou $0$ bodů (+ bonusové body ze semestru).
+  Klasifikace: \textbf{30--27 b.} výborně, \textbf{26--24 b.} velmi dobře, \textbf{23--20 b.} dobře, \textbf{$< 20$ b.} nevyhověl.
+\end{klicove}
+
+\tableofcontents
+\vspace{0.5em}
+\hrule
+\vspace{0.5em}
+
+% ==============================================================================
+\section{Úvod do studia}
+% ==============================================================================
+
+\begin{itemize}
+  \item \textbf{Vážený studijní průměr (VSP):} Započítávají se pouze známkované předměty (zkoušky), nikoli zápočty. Váhou každé známky je počet ECTS kreditů daného předmětu:
+  \[
+    \mathrm{VSP} = \frac{\sum (\text{známka}_i \cdot \text{kredity}_i)}{\sum \text{kredity}_i}
+  \]
+  \textit{Tip k testu:} Pokud chybí jedna zkouška za $k$ kreditů, dosazuj za ni postupně známky $1, 2, 3$ (případně zkontroluj horní a dolní mez, které průměr vůbec může nabýt).
+
+  \item \textbf{Pořadí akademických titulů a způsob získání:}
+  \begin{enumerate}
+    \item \textbf{Bc.} (bakalář) -- získán \textit{studiem} (bakalářský program, typicky 3 roky).
+    \item \textbf{Mgr. / Ing.} (magistr / inženýr) -- získán \textit{studiem} (navazující/dlouhý magisterský program, $+2$ roky).
+    \item \textbf{Ph.D.} (doktor) -- získán \textit{studiem} (doktorský program, 3--4 roky, státní doktorská zkouška + obhajoba disertační práce).
+    \item \textbf{doc.} (docent) -- \textit{jmenováním} rektorem VŠ na základě úspěšného habilitačního řízení (obhajoba habilitační práce a přednáška před vědeckou radou).
+    \item \textbf{prof.} (profesor) -- \textit{jmenováním} prezidentem republiky na návrh vědecké rady VŠ po profesorském řízení.
+  \end{enumerate}
+
+  \item \textbf{„Malý“ vs. „velký“ doktorát:}
+  \begin{itemize}
+    \item \textit{Malý doktorát} (např. \textbf{RNDr.}, PhDr., JUDr. -- píše se \textbf{před} jménem): získává se po magisterském studiu složením státní rigorózní zkoušky a obhajobou rigorózní práce. Nejedná se o nový stupeň studia ani o vědeckou hodnost v mezinárodním smyslu.
+    \item \textit{Velký doktorát} (\textbf{Ph.D.} -- píše se \textbf{za} jménem): plnohodnotný 3. stupeň vysokoškolského studia zaměřený na samostatnou vědecko-výzkumnou práci.
+  \end{itemize}
+
+  \item \textbf{Formy konferenčních příspěvků (od nejprestižnější po nejméně prestižní):}
+  \begin{enumerate}
+    \item \textbf{Plenary lecture} (plenární přednáška) -- pro \textit{všechny} účastníky konference v hlavní hale, na pozvání organizačního výboru (cca 60 min), často spojená s oceněním.
+    \item \textbf{Keynote lecture} -- na pozvání předsedajícího v rámci \textit{jedné sekce} (30--40 min), prezentace klíčových výsledků.
+    \item \textbf{Oral presentation} (contributed) -- standardní přihlášená ústní přednáška v sekci (10--20 min + diskuze).
+    \item \textbf{Poster presentation} (plakátové sdělení) -- plakát na tabuli v posterové sekci, autor u něj diskutuje s kolemjdoucími (na velkých kongresech 60--70\,\% všech příspěvků).
+  \end{enumerate}
+
+  \item \textbf{Nejvýznamnější mobilitní program na ZČU:} \textbf{Erasmus+} (studijní pobyty a pracovní stáže v EU v délce 3--12 měsíců, finančně podpořeno stipendiem, podmínka získat min. 20 ECTS za semestr).
+\end{itemize}
+
+% ==============================================================================
+\section{Fyzikální veličiny a jednotky}
+% ==============================================================================
+
+\subsection*{Sedm základních veličin a jednotek SI}
+\begin{center}
+\begin{tabular}{@{}lll@{\qquad\qquad}lll@{}}
+\toprule
+\textbf{Veličina} & \textbf{Jednotka} & \textbf{Značka} & \textbf{Veličina} & \textbf{Jednotka} & \textbf{Značka} \\
+\midrule
+Délka & metr & $\mathrm{m}$ & Elektrický proud & ampér & $\mathrm{A}$ \\
+Hmotnost & kilogram & $\mathrm{kg}$ & Svítivost & kandela & $\mathrm{cd}$ \\
+Čas & sekunda & $\mathrm{s}$ & Látkové množství & mol & $\mathrm{mol}$ \\
+Termodyn. teplota & kelvin & $\mathrm{K}$ & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{kontext}[Moderní reforma SI (od 20. 5. 2019)]
+  Všech 7 základních jednotek je dnes definováno fixováním přesných hodnot fundamentálních přírodních konstant ($c, h, e, k_B, N_A, \Delta\nu_{\mathrm{Cs}}, K_{\mathrm{cd}}$), takže už neexistuje žádný fyzický etalon (dříve např. platinovo-iridiový válec kilogramu v Sèvres).
+\end{kontext}
+
+\subsection*{Převody jednotek, plocha a objem}
+\begin{itemize}
+  \item \textbf{Předpony SI:} tera ($10^{12}$), giga ($10^{9}$), mega ($10^{6}$), kilo ($10^{3}$), hekto ($10^{2}$), deka ($10^{1}$), deci ($10^{-1}$), centi ($10^{-2}$), mili ($10^{-3}$), mikro ($10^{-6}$), nano ($10^{-9}$), piko ($10^{-12}$), femto ($10^{-15}$).
+  \item \textbf{Plocha ($\mathrm{m}^2$):} rozdíl řádů v 1D se násobí \textbf{2} ($1\,\mathrm{m}^2 = 10^4\,\mathrm{cm}^2$, $1\,\mathrm{km}^2 = 10^6\,\mathrm{m}^2$).
+  \item \textbf{Objem ($\mathrm{m}^3$):} rozdíl řádů v 1D se násobí \textbf{3} ($1\,\mathrm{m}^3 = 10^6\,\mathrm{cm}^3$).
+  \item \textbf{Litry:} litr je už sám o sobě objemová jednotka, takže předpony u litru se \textbf{ničím nenásobí}!
+  \[
+    1\,\mathrm{l} = 1\,\mathrm{dm}^3, \qquad 1\,\mathrm{ml} = 1\,\mathrm{cm}^3, \qquad 1\,\mathrm{dl} = 100\,\mathrm{cm}^3, \qquad 1\,\mathrm{hl} = 100\,\mathrm{l} = 100\,\mathrm{dm}^3, \qquad 1\,\mathrm{m}^3 = 1000\,\mathrm{l}
+  \]
+\end{itemize}
+
+\subsection*{Převody teploty}
+\[
+  T\,[\mathrm{K}] = t\,[^\circ\mathrm{C}] + 273{,}15, \qquad
+  t\,[^\circ\mathrm{F}] = \frac{9}{5}\,t\,[^\circ\mathrm{C}] + 32 = 1{,}8\,t\,[^\circ\mathrm{C}] + 32, \qquad
+  t\,[^\circ\mathrm{C}] = \frac{5}{9}\,(t\,[^\circ\mathrm{F}] - 32)
+\]
+\textit{Kontrolní body:} $0\,^\circ\mathrm{C} = 32\,^\circ\mathrm{F}$, $100\,^\circ\mathrm{C} = 212\,^\circ\mathrm{F}$, $-40\,^\circ\mathrm{C} = -40\,^\circ\mathrm{F}$. Kelvinova a Celsiova stupnice mají stejně velký dílek ($\Delta T = \Delta t$).
+
+\subsection*{Fyzikální rozměr veličiny}
+Fyzikální rozměr je vyjádření odvozené jednotky výhradně pomocí součinů a podílů základních jednotek SI. Umožňuje kontrolovat správnost vzorců i odvozovat vztahy (rozměrová analýza).
+\begin{center}
+\begin{tabular}{@{}lll@{\qquad\qquad}lll@{}}
+\toprule
+\textbf{Veličina} & \textbf{Vzorec} & \textbf{Rozměr (SI)} & \textbf{Veličina} & \textbf{Vzorec} & \textbf{Rozměr (SI)} \\
+\midrule
+Rychlost $v$ & $s/t$ & $\mathrm{m\cdot s^{-1}}$ & Hybnost $p$ & $m\cdot v$ & $\mathrm{kg\cdot m\cdot s^{-1}}$ \\
+Zrychlení $a$ & $v/t$ & $\mathrm{m\cdot s^{-2}}$ & Tlak $p$ ($\mathrm{Pa}$) & $F/S$ & $\mathrm{kg\cdot m^{-1}\cdot s^{-2}}$ \\
+Síla $F$ ($\mathrm{N}$) & $m\cdot a$ & $\mathrm{kg\cdot m\cdot s^{-2}}$ & Práce/energie $W$ ($\mathrm{J}$) & $F\cdot s$ & $\mathrm{kg\cdot m^{2}\cdot s^{-2}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Fundamentální konstanty a přestupné roky}
+\begin{itemize}
+  \item \textbf{Fundamentální fyzikální konstanty:} rychlost světla ve vakuu ($c \approx 3\cdot 10^8\,\mathrm{m\cdot s^{-1}}$), gravitační konstanta ($G \approx 6{,}67\cdot 10^{-11}\,\mathrm{N\cdot m^2\cdot kg^{-2}}$) a Planckova konstanta ($h \approx 6{,}626\cdot 10^{-34}\,\mathrm{J\cdot s}$). Jsou univerzální (všude ve vesmíru a vždy stejné) a jejich hodnoty nelze odvodit čistě z teorie -- stanovují se \textbf{pouze experimentálně}. (Naproti tomu tíhové zrychlení $g$ není fundamentální konstanta, závisí na planetě, zeměpisné šířce i nadmořské výšce.)
+  \item \textbf{Přestupné roky (gregoriánský kalendář):} Tropický rok trvá cca $365{,}2422$ dne, proto samotné přidání 1 dne každé 4 roky ($365{,}25$ dne) mírně přestřelí. Pravidlo tedy zní: rok je přestupný, je-li dělitelný \textbf{4}, \textit{s výjimkou} celých století dělitelných \textbf{100} (např. 1900, 2100 nejsou), \textit{s výjimkou} století dělitelných \textbf{400} (např. 1600, 2000, 2400 jsou).
+\end{itemize}
+
+% ==============================================================================
+\section{Zákony zachování}
+% ==============================================================================
+
+\begin{itemize}
+  \item \textbf{Newtonův gravitační zákon:} Každá dvě hmotná tělesa o hmotnostech $m_1, m_2$ ve vzdálenosti $r$ na sebe působí stejně velkou přitažlivou silou opačného směru (3. NPZ -- Země táhne kámen stejně silně jako kámen Zemi):
+  \[
+    F_g = G\,\frac{m_1 m_2}{r^2}
+  \]
+
+  \item \textbf{Setrvačná vs. gravitační hmotnost:}
+  \begin{itemize}
+    \item \textit{Setrvačná hmotnost ($m_s$):} míra odporu tělesa vůči změně jeho pohybového stavu; vystupuje v matematickém zápisu \textbf{2. Newtonova zákona} ($\vec{F} = m_s \vec{a}$).
+    \item \textit{Gravitační hmotnost ($m_g$):} určuje, jak silně těleso budí gravitační pole a jak silně na něj pole působí; vystupuje v \textbf{Newtonově gravitačním zákoně}.
+    \item Ačkoliv jde o dva odlišné koncepty, experimenty ukazují, že $m_s = m_g$ (tzv. \textit{princip ekvivalence}, z nějž plyne, že ve vakuu padají všechna tělesa se stejným zrychlením a na kterém Einstein postavil obecnou teorii relativity).
+  \end{itemize}
+
+  \item \textbf{Gravitační vs. tíhová síla:}
+  \begin{itemize}
+    \item \textit{Gravitační síla ($\vec{F}_g$):} čistě přitažlivá síla Země směřující přesně do jejího středu.
+    \item \textit{Tíhová síla ($\vec{F}_G = m\vec{g}$):} vektorový součet gravitační síly a \textbf{odstředivé síly} ($\vec{F}_o = m\omega^2 R \cos\varphi$) vznikající rotací Země kolem své osy.
+    \item \textit{Důsledek:} Na \textbf{rovníku} je odstředivá síla největší a míří přesně proti $\vec{F}_g$ (navíc je Země na pólech zploštělá, takže rovník je dál od středu). Proto je tíhová síla (a $g$) \textbf{nejmenší na rovníku} a \textbf{největší na pólech}.
+  \end{itemize}
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Zeme
+  \fill[blue!6] (0,0) circle (2.1cm);
+  \draw[thick, blue!60!black] (0,0) circle (2.1cm);
+  % Osa rotace
+  \draw[dashed, thick] (0,-2.5) -- (0,2.7) node[above] {osa rotace ($\vec{\omega}$)};
+  % Rovnik
+  \draw[dotted, gray] (-2.1,0) -- (2.1,0);
+  \node[left, font=\footnotesize, gray!80!black] at (-2.1,0) {rovník};
+  \node[above right, font=\footnotesize, gray!80!black] at (0,2.15) {pól};
+  \fill (0,0) circle (1.5pt);
+  % Bod na sirce 52 deg
+  \coordinate (P) at (52:2.1cm);
+  \fill[red!70!black] (P) circle (2pt);
+  \draw[dotted] (0,0) -- (P);
+  % F_g (do stredu)
+  \coordinate (FgEnd) at ($(P)!0.55!(0,0)$);
+  \draw[->, very thick, blue!75!black] (P) -- (FgEnd) node[midway, above left, font=\footnotesize] {$\vec{F}_g$};
+  % F_odstr (vodorovne ven)
+  \coordinate (FoEnd) at ($(P)+(1.0,0)$);
+  \draw[->, very thick, orange!85!black] (P) -- (FoEnd) node[right, font=\footnotesize] {$\vec{F}_{\text{odstř}}$};
+  % Vyslednice F_G
+  \coordinate (Gend) at ($(FgEnd)+(1.0,0)$);
+  \draw[dashed, gray] (FgEnd) -- (Gend) -- (FoEnd);
+  \draw[->, very thick, red!80!black] (P) -- (Gend);
+  \node[right=3pt, font=\footnotesize, red!80!black] at (Gend) {$\vec{F}_G = \vec{F}_g + \vec{F}_{\text{odstř}}$};
+  % Rovnikovy bod pro srovnani
+  \coordinate (R) at (2.1,0);
+  \fill[red!70!black] (R) circle (2pt);
+  \draw[->, thick, orange!85!black] (R) -- ++(1.15,0) node[right, font=\footnotesize] {$\vec{F}_{\text{odstř,max}}$};
+  \draw[->, thick, blue!75!black] (R) -- ++(-1.2,0) node[midway, below, font=\footnotesize] {$\vec{F}_g$};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{Potenciální a kinetická energie, elektrické napětí:}
+  \begin{itemize}
+    \item \textit{Gravitační potenciální energie:} $E_p = mgh$ (v homogenním poli u povrchu Země), obecně $E_p = -G\frac{Mm}{r}$.
+    \item \textit{Elektrická potenciální energie:} v homogenním elektrickém poli o intenzitě $E$ platí $E_{pe} = qEd$. Přímá analogie k $mgh$: hmotnost $m \leftrightarrow q$ (náboj), tíhové zrychlení $g \leftrightarrow E$ (intenzita elektrického pole), výška $h \leftrightarrow d$ (vzdálenost).
+    \item \textit{Elektrický potenciál a napětí:} potenciál $\varphi = \frac{E_{pe}}{q}$ (energie na jednotkový náboj, jednotka $\mathrm{V}$). Elektrické napětí mezi body A a B je \textbf{rozdíl potenciálů}:
+    \[
+      U_{\mathrm{AB}} = \varphi_{\mathrm{A}} - \varphi_{\mathrm{B}}
+    \]
+    \item \textit{Kinetická energie:} $E_k = \frac{1}{2}mv^2$.
+  \end{itemize}
+
+  \item \textbf{Fundamentální zákony zachování (platí v izolované soustavě):}
+  \begin{itemize}
+    \item \textbf{ZZE} -- zákon zachování energie (celková energie se zachovává vždy; pozor: při nepružné srážce nebo tření se \textit{kinetická/mechanická} energie mění na vnitřní energii/teplo a deformaci, takže se sama o sobě nezachovává!).
+    \item \textbf{ZZH} -- zákon zachování hybnosti ($\vec{p} = \sum m_i \vec{v}_i = \text{konst.}$).
+    \item \textbf{ZZMH} -- zákon zachování momentu hybnosti ($\vec{L} = \vec{r} \times \vec{p} = \text{konst.}$, např. krasobruslařka při přitažení rukou zrychlí rotaci).
+    \item \textbf{ZZEN} -- zákon zachování elektrického náboje (celkový náboj izolované soustavy je stálý).
+  \end{itemize}
+\end{itemize}
+
+% ==============================================================================
+\section{Speciální teorie relativity}
+% ==============================================================================
+
+\begin{kontext}[Proč vznikla STR (Einstein, 1905)]
+  V klasické (Newtonově) fyzice se rychlosti jednoduše sčítají a čas i prostor jsou absolutní. Experimenty (Michelsonův-Morleyův) a Maxwellovy rovnice však ukázaly, že \textbf{rychlost světla ve vakuu $c$ je stejná pro všechny pozorovatele}, bez ohledu na to, jak rychle se vůči zdroji pohybují. Einstein z toho vyvodil dva postuláty: (1) fyzikální zákony mají stejný tvar ve všech inerciálních soustavách, (2) rychlost světla $c$ ve vakuu je \textbf{relativistickým invariantem}. Důsledkem je, že čas a délky jsou relativní a při rychlostech blízkých $c$ se projevují níže uvedené efekty (řízené Lorentzovým faktorem $\gamma = \frac{1}{\sqrt{1 - v^2/c^2}} \ge 1$).
+\end{kontext}
+
+\begin{klicove}[Základní relativistické vztahy]
+\[
+  m = \frac{m_0}{\sqrt{1 - \frac{v^2}{c^2}}} = \gamma m_0, \qquad
+  \Delta t = \frac{\Delta t_0}{\sqrt{1 - \frac{v^2}{c^2}}} = \gamma \Delta t_0, \qquad
+  l = l_0 \sqrt{1 - \frac{v^2}{c^2}} = \frac{l_0}{\gamma}
+\]
+\end{klicove}
+
+\begin{itemize}
+  \item \textbf{Relativistická hmotnost:} S rostoucí rychlostí $v$ roste odpor tělesa proti dalšímu zrychlování ($m > m_0$). Pro $v \to c$ jde $\gamma \to \infty$, takže žádné těleso s nenulovou klidovou hmotností $m_0$ nelze urychlit na rychlost světla $c$.
+  \item \textbf{Dilatace času:} Pohybující se hodiny jdou z pohledu vnějšího pozorovatele \textbf{pomaleji}. Mezi dvěma událostmi na stejném místě v pohybující se soustavě uplyne vlastní čas $\Delta t_0$, vnější pozorovatel však naměří delší interval $\Delta t > \Delta t_0$ (např. miony z kosmického záření díky dilataci času doletí až k povrchu Země, i když by se jinak stihly rozpadnout).
+  \item \textbf{Kontrakce délek:} Těleso pohybující se rychlostí $v$ se jeví zkrácené \textbf{pouze ve směru svého pohybu} ($l < l_0$, kde $l_0$ je vlastní délka v klidu). Rozměry kolmé na směr pohybu se nemění.
+\end{itemize}
+
+% ==============================================================================
+\section{Kvantová fyzika}
+% ==============================================================================
+
+\begin{itemize}
+  \item \textbf{Fotoelektrický jev (fotoefekt):} Jev, při kterém na kov (látku) \textbf{dopadá elektromagnetické záření a uvolňují se z něj elektrony} (fotoelektrony).
+  \begin{kontext}[Proč byl fotoefekt klíčový pro kvantovou fyziku]
+    Klasická vlnová teorie předpovídala, že stačí dostatečně \textit{intenzivní} světlo jakékoli barvy a elektrony se časem uvolní. Experiment ale ukázal, že pod určitou \textbf{mezní frekvencí} $f_0$ se neuvolní ani jediný elektron bez ohledu na intenzitu. Einstein (1905, Nobelova cena 1921) to vysvětlil tak, že světlo je tvořeno kvanty energie -- \textbf{fotony} o energii $E = hf$. Jeden foton předá svou energii jednomu elektronu:
+    \[
+      hf = W_v + E_{k,\max}
+    \]
+    kde $W_v$ je výstupní práce kovu. Intenzita světla určuje jen \textit{počet} fotonů (tedy proud), zatímco frekvence $f$ rozhoduje o tom, zda má foton dost energie na uvolnění elektronu.
+  \end{kontext}
+
+  \item \textbf{Historické modely atomu (jak se vyvíjela představa o stavbě hmoty):}
+  \begin{enumerate}
+    \item \textbf{Thomsonův model („pudinkový“, 1904):} Po objevu elektronu Thomson předpokládal, že atom je rovnoměrně kladně nabitá koule, v níž jsou jako rozinky v pudinku rozptýleny záporné elektrony.
+    \item \textbf{Rutherfordův model („planetární“, 1911):} Rutherford ostřeloval tenkou zlatou fólii $\alpha$-částicemi. Většina prošla bez odchylky, ale malá část se odrazila téměř zpět. Důkaz, že atom je z většiny prázdný a téměř všechna hmotnost i kladný náboj jsou v miniaturním \textbf{jádru}, kolem něhož obíhají elektrony. \textit{Problém:} Podle klasické elektrodynamiky by zrychlující elektron musel vyzařovat energii a za zlomek sekundy spadnout do jádra.
+    \item \textbf{Bohrův model (1913):} Vyřešil stabilitu atomu vodíku kvantováním -- elektrony se mohou pohybovat pouze po určitých dovolených (stacionárních) drahách, aniž by vyzařovaly. Foton o energii $hf = E_2 - E_1$ atom vyzáří nebo pohltí jen při \textbf{přeskoku} elektronu mezi hladinami (vysvětlení čárových spekter).
+  \end{enumerate}
+
+  \item \textbf{Heisenbergovy relace neurčitosti (1927):} V mikrosvětě nelze chápat částici jako klasický hmotný bod s přesnou trajektorií (má vlnově-částicový dualismus). Nelze proto současně libovolně přesně určit polohu a hybnost částice \textbf{v témže směru}:
+  \[
+    \Delta x \cdot \Delta p_x \ge \frac{\hbar}{2}, \qquad \Delta y \cdot \Delta p_y \ge \frac{\hbar}{2}, \qquad \Delta z \cdot \Delta p_z \ge \frac{\hbar}{2} \qquad \left(\hbar = \frac{h}{2\pi}\right)
+  \]
+  \begin{pozor}
+    Nejde o nedokonalost měřicích přístrojů, ale o fundamentální vlastnost přírody. Relace svazuje vždy \textbf{stejnou složku} polohy a hybnosti! Známe-li přesně $p_z$ ($\Delta p_z \to 0$), nemůžeme určit $z$ ($\Delta z \to \infty$), ale složky $x$ a $y$ tím nijak omezeny nejsou.
+  \end{pozor}
+
+  \item \textbf{Elektromagnetické spektrum:} Veškeré EM vlnění je tvořeno příčnými vlnami elektrického a magnetického pole a ve vakuu se šíří rychlostí světla $c = \lambda f$. Čím vyšší je frekvence $f$, tím kratší je vlnová délka $\lambda$ a tím vyšší energii $E = hf$ mají fotony. \textbf{Největší frekvenci má záření gama.}
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  \fill[violet!35] (0,0) rectangle (2,0.7);
+  \fill[blue!25]   (2,0) rectangle (4,0.7);
+  \fill[cyan!25]   (4,0) rectangle (6,0.7);
+  \shade[left color=violet!60, right color=red!60] (6,0) rectangle (7.6,0.7);
+  \fill[red!25]    (7.6,0) rectangle (9.8,0.7);
+  \fill[orange!25] (9.8,0) rectangle (11.9,0.7);
+  \fill[yellow!30] (11.9,0) rectangle (14,0.7);
+  \draw[thick] (0,0) rectangle (14,0.7);
+  \foreach \x in {2,4,6,7.6,9.8,11.9} {
+    \draw (\x,0) -- (\x,0.7);
+    \draw[thin, black!60] (\x,0.7) -- (\x,0.85);
+  }
+  \node[font=\footnotesize\bfseries] at (1,0.35) {Gama ($\gamma$)};
+  \node[font=\footnotesize] at (3,0.35) {RTG};
+  \node[font=\footnotesize] at (5,0.35) {UV};
+  \node[font=\scriptsize\bfseries, white] at (6.8,0.35) {Vid.};
+  \node[font=\footnotesize] at (8.7,0.35) {IR};
+  \node[font=\footnotesize] at (10.85,0.35) {Mikrovlny};
+  \node[font=\footnotesize] at (12.95,0.35) {Rádiové vlny};
+
+  % Orientační hraniční frekvence v Hz
+  \node[above, font=\scriptsize] at (2,0.85)    {$3\cdot 10^{19}$};
+  \node[above, font=\scriptsize] at (4,0.85)    {$3\cdot 10^{16}$};
+  \node[above, font=\scriptsize] at (5.95,0.85) {$7{,}5\cdot 10^{14}$};
+  \node[above, font=\scriptsize] at (7.65,0.85) {$4\cdot 10^{14}$};
+  \node[above, font=\scriptsize] at (9.8,0.85)  {$3\cdot 10^{11}$};
+  \node[above, font=\scriptsize] at (11.9,0.85) {$3\cdot 10^{8}$};
+  \node[right, font=\scriptsize] at (14.05,0.98) {$[\mathrm{Hz}]$};
+
+  % Šipky
+  \draw[<-, thick, violet!70!black] (0,1.45) -- (14,1.45)
+    node[midway, above, font=\footnotesize] {rostoucí frekvence $f$ a energie fotonu $E = hf$ \textbf{(max. u gama)}};
+  \draw[->, thick, red!70!black] (0,-0.35) -- (14,-0.35)
+    node[midway, below, font=\footnotesize] {rostoucí vlnová délka $\lambda$ ($c = \lambda f$)};
+\end{tikzpicture}
+\end{center}
+
+% ==============================================================================
+\section{Úvod do astronomie}
+% ==============================================================================
+
+\begin{itemize}
+  \item \textbf{Gravitační síla a vzdálenost ($F \propto 1/r^2$):} Zvětší-li se vzdálenost $n$-krát, gravitační síla se zmenší \textbf{$n^2$-krát} ($3\times \Rightarrow 9\times$ menší; $5\times \Rightarrow 25\times$ menší).
+
+  \item \textbf{Keplerovy zákony (popisují pohyb planet kolem Slunce):}
+  \begin{enumerate}
+    \item \textit{Zákon drah:} Planety obíhají kolem Slunce po elipsách, v jejichž jednom společném ohnisku je Slunce.
+    \item \textit{Zákon ploch:} Průvodič planety (úsečka Slunce--planeta) opíše za stejné časové intervaly stejně velké plochy. To znamená, že \textbf{plošná rychlost je po celé dráze konstantní}. Aby se plochy rovnaly, musí se planeta v \textbf{perihéliu (přísluní)} pohybovat \textbf{rychleji} a v \textbf{aféliu (odsluní)} \textbf{pomaleji}.
+    \item \textit{Zákon dob oběhu:} $\frac{T_1^2}{T_2^2} = \frac{a_1^3}{a_2^3}$ (poměr druhých mocnin oběžných dob rovná se poměru třetích mocnin hlavních poloos). \textit{Důsledek:} Čím blíže je planeta Slunci, tím kratší má oběžnou dobu. Pořadí planet: \textbf{Merkur, Venuše, Země, Mars, Jupiter, Saturn, Uran, Neptun}.
+  \end{enumerate}
+
+  \item \textbf{Proč je na severní polokouli léto delší než zima (a na jižní obráceně):} Příčinou je \textbf{2. Keplerův zákon}. Země prochází přísluním (perihéliem) začátkem ledna (kdy je na severní polokouli zima) -- pohybuje se tedy nejrychleji a zimní část dráhy urazí za kratší dobu (zima trvá cca 89 dní, léto cca 93,5 dne). \textit{Pozor:} Roční období nezpůsobuje samotná vzdálenost od Slunce, ale sklon zemské osy ($23{,}5^\circ$); eliptická dráha a 2. Keplerův zákon ale způsobují jejich nestejnou délku.
+
+  \item \textbf{Apsidy:} \textbf{perihélium} (přísluní) / \textbf{afélium} (odsluní) -- nejbližší/nejvzdálenější bod od Slunce; \textbf{perigeum} / \textbf{apogeum} -- totéž pro dráhu kolem Země (Měsíc, družice).
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88, >=Stealth]
+  \def\a{3.4}
+  \def\b{2.1}
+  \def\c{2.67}
+  \coordinate (S) at (-\c,0);
+  % Vysec v periheliu
+  \fill[orange!28] (S) -- ({ \a*cos(135) }, { \b*sin(135) }) arc[start angle=135, end angle=225, x radius=\a, y radius=\b] -- cycle;
+  % Vysec v afeliu
+  \fill[cyan!25] (S) -- ({ \a*cos(-10) }, { \b*sin(-10) }) arc[start angle=-10, end angle=10, x radius=\a, y radius=\b] -- cycle;
+  % Obrys elipsy
+  \draw[thick] (0,0) ellipse (\a cm and \b cm);
+  % Slunce
+  \fill[yellow!80!orange, draw=orange!80!black, thick] (S) circle (0.22cm);
+  \node[anchor=west, font=\footnotesize\bfseries] at (-2.35,-0.55) {Slunce};
+  % Popisky ploch
+  \node[font=\footnotesize\bfseries, orange!65!black] at (-2.95, 0.72) {$S_1$};
+  \node[font=\footnotesize\bfseries, cyan!65!black] at (1.7, 0) {$S_2$};
+  % Planeta v periheliu a afeliu
+  \fill[blue!75!black] (-\a,0) circle (2.8pt);
+  \node[left=5pt, align=right, font=\footnotesize] at (-\a,0) {\textbf{Perihélium}\\(přísluní, $v_{\max}$)\\{\scriptsize leden -- zima na sev.}};
+  \fill[blue!75!black] (\a,0) circle (2.8pt);
+  \node[right=5pt, align=left, font=\footnotesize] at (\a,0) {\textbf{Afélium}\\(odsluní, $v_{\min}$)\\{\scriptsize červenec -- léto na sev.}};
+  % Rovnost ploch
+  \node[font=\footnotesize] at (0,-2.5) {Za stejný čas $\Delta t$ platí $S_1 = S_2$ (plošná rychlost $S/\Delta t = \text{konst.}$)};
+\end{tikzpicture}
+\end{center}
+
+\begin{itemize}
+  \item \textbf{1. a 2. kosmická rychlost:}
+  \begin{itemize}
+    \item \textbf{1. kosmická (kruhová/družicová):} $v_1 = \sqrt{\frac{GM}{R}}$ (u Země $\approx 7{,}9\,\mathrm{km\cdot s^{-1}}$) -- minimální rychlost pro udržení tělesa na kruhové oběžné dráze těsně nad povrchem planety (rovnost odstředivé a gravitační síly).
+    \item \textbf{2. kosmická (úniková):} $v_2 = \sqrt{\frac{2GM}{R}}$ (u Země $\approx 11{,}2\,\mathrm{km\cdot s^{-1}}$) -- minimální rychlost potřebná k trvalému opuštění gravitačního pole planety (kinetická energie překoná gravitační potenciální energii: $\frac{1}{2}mv_2^2 = G\frac{Mm}{R}$).
+    \item \textbf{Poměr:} $v_2 = \sqrt{2}\,v_1$, tj. první kosmická rychlost je \textbf{$\sqrt{2}$krát menší} než druhá.
+  \end{itemize}
+
+  \item \textbf{Horizont černé díry (Schwarzschildův poloměr):} Dosadíme-li do vzorce pro únikovou rychlost $v_2 = c$, dostaneme kritický poloměr, pod nímž nemůže gravitaci uniknout ani světlo:
+  \[
+    R_S = \frac{2GM}{c^2}
+  \]
+  Závisí výhradně na hmotnosti $M$ černé díry (pro Slunce by byl cca $3\,\mathrm{km}$, pro Zemi jen cca $9\,\mathrm{mm}$). Hranice $r = R_S$ se nazývá \textbf{horizont událostí}.
+
+  \item \textbf{Experimentální důkazy existence černých děr:}
+  \begin{enumerate}
+    \item \textit{Pohyb hvězd ve středu Galaxie (Sagittarius A*):} Dlouhodobé infračervené sledování rychlých eliptických drah hvězd (např. hvězda S2) kolem neviditelného, extrémně kompaktního objektu o hmotnosti $\sim 4\cdot 10^6\,M_\odot$ (Nobelova cena 2020 -- Genzel, Ghez).
+    \item \textit{Přímé zobrazení stínu černé díry:} Síť radioteleskopů \textbf{Event Horizon Telescope (EHT)} (2019 galaxie M87*, 2022 Sgr A*).
+    \item \textit{Gravitační vlny} ze splynutí černých děr (LIGO/Virgo) a rentgenové záření horkého plynu v akrečních discích (např. Cygnus X-1).
+  \end{enumerate}
+
+  \item \textbf{Gravitační vlny:} Zvlnění samotného časoprostoru šířící se rychlostí světla, které vzniká při zrychleném pohybu extrémně hmotných těles (např. splynutí dvou černých děr či neutronových hvězd).
+  \begin{itemize}
+    \item \textbf{Předpověď:} \textbf{Albert Einstein} (1916) v rámci \textbf{obecné teorie relativity (OTR)} (nikoli speciální!).
+    \item \textbf{Experimentální průkaz:} Poprvé zachyceny \textbf{14. září 2015} (oznámeno v únoru 2016) pomocí laserových interferometrů \textbf{LIGO} v USA (ramena dlouhá $4\,\mathrm{km}$, měří změny délky menší než zlomek průměru protonu; dnes spolupracují s detektory \textbf{Virgo} v Itálii a \textbf{KAGRA} v Japonsku).
+  \end{itemize}
+
+  \item \textbf{Konečná stádia vývoje hvězd:} Rozhodujícím parametrem je \textbf{počáteční hmotnost hvězdy} (určuje, zda po vyčerpání termojaderného paliva dokáže tlak elektronů či neutronů zastavit gravitační kolaps):
+  \begin{itemize}
+    \item \textit{Malé a střední hvězdy} (do $\sim 8\,M_\odot$, včetně našeho \textbf{Slunce}): nafouknou se v rudého obra, odhodí vnější vrstvy (planetární mlhovina) a z jádra zůstane \textbf{bílý trpaslík}.
+    \item \textit{Hmotné hvězdy} ($\sim 8\text{--}20\,M_\odot$): po vyčerpání paliva jádro zkolabuje, následuje výbuch supernovy a zůstane extrémně hustá \textbf{neutronová hvězda} (často pozorovaná jako pulsar).
+    \item \textit{Velmi hmotné hvězdy} ($> 20\text{--}25\,M_\odot$): po výbuchu supernovy nezastaví gravitaci ani tlak neutronů $\rightarrow$ vzniká \textbf{černá díra}.
+  \end{itemize}
+\end{itemize}
+
+% ==============================================================================
+\section{Optika}
+% ==============================================================================
+
+\subsection*{Lidské oko}
+\begin{itemize}
+  \item \textbf{Optické parametry zdravého neakomodovaného oka} (zaostřeného do nekonečna): ohnisková vzdálenost $f \approx \mathbf{17\,\mathrm{mm}}$, optická mohutnost $\varphi \approx \mathbf{60\,\mathrm{D}}$ (většinu lomu obstarává rohovka cca $43\,\mathrm{D}$, čočka dolaďuje zaostření -- akomodaci).
+  \item \textbf{Fotoreceptory na sítnici:}
+  \begin{itemize}
+    \item \textbf{Tyčinky:} je jich v oku \textbf{mnohem více} ($\sim 120$ mil.); jsou vysoce citlivé na slabé světlo, umožňují černobílé vidění za šera a detekci pohybu.
+    \item \textbf{Čípky:} méně početné ($\sim 6\text{--}7$ mil.); máme 3 typy pro červenou, zelenou a modrou oblast (trichromacie) -- umožňují \textbf{barevné vidění} a jemné rozlišení detailů za denního světla.
+  \end{itemize}
+  \item \textbf{Místo nejostřejšího vidění:} \textbf{žlutá skvrna} (\textit{macula lutea}), resp. její střed \textbf{ústřední jamka} (\textit{fovea centralis}). Ostrost je způsobena \textbf{nejvyšší koncentrací čípků} (tyčinky zde téměř chybějí). \textit{(Opak: slepá skvrna -- výstup zrakového nervu bez fotoreceptorů.)}
+\end{itemize}
+
+\subsection*{Členění optických klamů}
+Optický klam je situace, kdy výsledný zrakový vjem zpracovaný okem a mozkem neodpovídá objektivní realitě.
+\begin{enumerate}
+  \item \textbf{Fyziologické klamy:} způsobeny vlastnostmi sítnice a nízké úrovně zpracování v mozku $\rightarrow$ \textbf{iradiace} (Helmholtzův klam: světlá plocha na tmavém pozadí se zdá větší než stejně velká tmavá na světlém), \textbf{jevy kontrastu} (stejně šedé objekty vypadají světlejší/tmavší podle pozadí), Hermannova mřížka, paobrazy.
+  \item \textbf{Geometrické klamy:} iluzorní změna délky, tvaru, rovnoběžnosti či zakřivení (Müller-Lyerův, Zöllnerův, Ebbinghausův klam).
+  \item \textbf{Perspektivní klamy:} mozek vyhodnocuje velikost podle perspektivních sbíhajících se linií (Ponzův klam, Amesova místnost).
+  \item \textbf{Psychologické klamy:} mozek vyhodnocuje 2D kresbu jako 3D prostor nebo upřednostňuje známé tvary před realitou $\rightarrow$ \textbf{hollow-face iluze} (dutá maska se nám jeví jako běžný vystouplý obličej), \textbf{neskutečný (Penroseův) trojúhelník} a jiné nemožné objekty, dvojznačné obrázky.
+  \item \textbf{Pohybové klamy:} zdánlivý pohyb statických opakujících se vzorů (podílejí se drobné bezděčné pohyby očí).
+\end{enumerate}
+
+\subsection*{Atmosférická optika}
+\begin{itemize}
+  \item \textbf{Fata morgána:} Způsobena \textbf{terestrickou refrakcí} -- ohýbáním světelných paprsků v atmosféře s výrazným teplotním gradientem (teplotní inverze / rozpálený povrch), kdy se mění index lomu vzduchu s výškou.
+  \item \textbf{Duha:} Vzniká lomem, disperzí (rozkladem barev) a vnitřním odrazem slunečního světla na vodních kapkách (Slunce musí být za zády, $< 42^\circ$ nad obzorem):
+  \begin{itemize}
+    \item \textbf{Hlavní duha:} světlo se uvnitř kapky odrazí \textbf{1krát} (úhel $\sim 42^\circ$; červená vně, fialová uvnitř).
+    \item \textbf{Vedlejší (sekundární) duha:} světlo se uvnitř kapky odrazí \textbf{2krát} (úhel $\sim 51^\circ$; je slabší a má obrácené pořadí barev).
+  \end{itemize}
+  \item \textbf{Lom a odraz na ledových krystalcích} (vysoká oblačnost \textit{Cirrostratus}, 6--10 km): \textbf{halové jevy} (malé $22^\circ$ halo, velké $46^\circ$ halo, parhelia / vedlejší slunce, halový sloup, cirkumzenitální oblouk, Parryho oblouk).
+  \item \textbf{Ohyb (difrakce) a interference na malých vodních kapičkách:} \textbf{koróna} (barevné kroužky těsně kolem Slunce/Měsíce) a \textbf{gloriola} (barevné kruhy kolem stínu pozorovatele na mlze/oblacích).
+  \item \textbf{Prodloužení trvání dne:} Způsobeno \textbf{astronomickou refrakcí} -- paprsky ze Slunce se při průchodu stále hustší atmosférou ohýbají dolů, takže Slunce vidíme nad obzorem ještě chvíli po jeho skutečném západu (a dříve před východem). V našich zeměpisných šířkách to prodlouží den o cca \textbf{6--8 minut}.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Nadpis nad kapkou
+  \node[font=\footnotesize\bfseries, blue!60!black] at (0, 2.0) {Vodní kapka (hlavní duha -- 1 vnitřní odraz)};
+  % Kapka
+  \fill[cyan!12] (0,0) circle (1.6cm);
+  \draw[thick, blue!60!black] (0,0) circle (1.6cm);
+  % Body na obvodu
+  \coordinate (A) at (140:1.6cm);
+  \coordinate (Br) at (14:1.6cm);
+  \coordinate (Bv) at (4:1.6cm);
+  \coordinate (Cv) at (-142:1.6cm);
+  \coordinate (Cr) at (-122:1.6cm);
+  % Dopadajici paprsek
+  \draw[->, very thick, orange!85!black] (-3.9, {1.6*sin(140)}) -- (A);
+  \node[above, font=\footnotesize, orange!75!black] at (-2.75, {1.6*sin(140)+0.05}) {sluneční světlo};
+  % Lom dovnitr
+  \draw[thick, red!80!black] (A) -- (Br);
+  \draw[thick, violet!80!black] (A) -- (Bv);
+  % Odraz uvnitr
+  \draw[thick, red!80!black] (Br) -- (Cr);
+  \draw[thick, violet!80!black] (Bv) -- (Cv);
+  % Vystup ven (rozestoupene pro prehlednost)
+  \draw[->, very thick, violet!80!black] (Cv) -- ++(-155:1.9cm) node[left, font=\footnotesize] {fialová ($\sim 40^\circ$)};
+  \draw[->, very thick, red!80!black] (Cr) -- ++(-130:1.9cm) node[left, font=\footnotesize] {červená ($\sim 42^\circ$)};
+  % Popisky lomu a odrazu
+  \node[above right=1pt and 3pt, font=\scriptsize] at (A) {1. lom};
+  \node[right=4pt, font=\scriptsize, align=left] at (9:1.6cm) {\textbf{1 vnitřní}\\\textbf{odraz}};
+  \node[below right=1pt and 4pt, font=\scriptsize] at (Cr) {2. lom};
+\end{tikzpicture}
+\end{center}
+
+% ==============================================================================
+\section{Dynamika hmotného bodu a mechanika tekutin}
+% ==============================================================================
+
+\subsection*{Newtonovy zákony, silové interakce a hybnost}
+\begin{itemize}
+  \item \textbf{1. NPZ (setrvačnosti):} Těleso setrvává v klidu nebo rovnoměrném přímočarém pohybu, není-li vnějšími silami nuceno stav změnit.
+  \item \textbf{2. NPZ (síly):} $\vec{F} = m\vec{a} = \frac{\Delta \vec{p}}{\Delta t}$. \textit{Pozor:} Tvar $\vec{F} = m\vec{a}$ platí jen pro stálou hmotnost $m$; tvar $\vec{F} = \frac{\Delta \vec{p}}{\Delta t}$ platí zcela obecně (i pro raketu spotřebovávající palivo).
+  \item \textbf{3. NPZ (akce a reakce):} Vzájemné silové působení dvou těles je stejně velké a opačného směru; síly působí na \textit{různá} tělesa, proto se nevyruší.
+  \item \textbf{Důsledek 2. a 3. NPZ:} \textbf{Zákon zachování hybnosti (ZZH)} v mechanicky izolované soustavě ($\vec{p}_{\text{před}} = \vec{p}_{\text{po}}$). Vždy počítej \textbf{vektorově} (urči kladný směr osy)!
+  \begin{itemize}
+    \item \textit{Odstrčení z klidu (bruslaři):} $0 = m_1 v_1 - m_2 v_2 \Rightarrow m_1 v_1 = m_2 v_2$.
+    \item \textit{Nepružná srážka proti sobě (vozíky):} $m_1 v_1 - m_2 v_2 = (m_1 + m_2) v \Rightarrow v = \frac{|m_1 v_1 - m_2 v_2|}{m_1 + m_2}$.
+    \item \textit{Nepružná srážka stejným směrem (balistické kyvadlo):} $m_1 v_1 + m_2 v_2 = (m_1 + m_2) v$.
+  \end{itemize}
+\end{itemize}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Základní interakce} & \textbf{Dosah} & \textbf{Relativní síla} & \textbf{Význam / výskyt} \\
+\midrule
+Silná (jaderná) & $\sim 10^{-15}\,\mathrm{m}$ & $1$ & Drží pohromadě nukleony v jádru atomu \\
+Elektromagnetická & $\infty$ & $10^{-2}$ & Mezi nabitými částicemi ($F \sim qQ/r^2$) \\
+Slabá & $\sim 10^{-18}\,\mathrm{m}$ & $10^{-13}$ & Přeměny elementárních částic ($\beta$-rozpad) \\
+Gravitační & $\infty$ & $10^{-38}$ & Univerzální, dominuje na kosmických měřítkách \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Mechanika tekutin}
+\begin{itemize}
+  \item \textbf{Ideální kapalina:} Fyzikální abstrakce se 2 vlastnostmi: (1) je \textbf{dokonale nestlačitelná}, (2) má \textbf{nulové vnitřní tření} (nulovou viskozitu).
+  \item \textbf{Tlak povrchových vs. objemových sil a Pascalův zákon:}
+  \begin{itemize}
+    \item \textit{Tlak vnějších (povrchových) sil} (např. tlak pístu na hladinu): platí \textbf{Pascalův zákon} -- tlak vyvolaný vnější silou je ve všech místech kapaliny \textbf{stejný} ($\frac{F_1}{S_1} = \frac{F_2}{S_2}$). Využití: hydraulický lis, zvedák, brzdy.
+    \item \textit{Tlak objemových sil} (tíha samotné kapaliny): Pascalův zákon neplatí, tlak roste lineárně s hloubkou.
+  \end{itemize}
+  \item \textbf{Hydrostatický tlak:} $p_h = h\rho g$ (v hloubce $h$ pod hladinou kapaliny o hustotě $\rho$). Nezávisí na tvaru nádoby (\textit{hydrostatické paradoxon}).
+  \item \textbf{Torricelliho pokus ($p_a = h\rho g$):} V uzavřené trubici převrácené do nádoby se rtutí zůstane nad rtutí vakuum a výška sloupce $h$ vyrovnává vnější atmosférický tlak $p_a$. \textbf{Proč rtuť a ne voda?} Rtuť má vysokou hustotu ($\rho = 13\,600\,\mathrm{kg\cdot m^{-3}}$), takže při $p_a \approx 100\,\mathrm{kPa}$ stačí sloupec jen cca \textbf{$76\,\mathrm{cm}$}; u vody ($\rho = 1000\,\mathrm{kg\cdot m^{-3}}$) by musela být trubice vysoká přes \textbf{$10\,\mathrm{m}$}. Ze stejného důvodu běžné sací čerpadlo nad studnou nenasaje vodu z hloubky větší než $\sim 10\,\mathrm{m}$.
+  \item \textbf{Archimédův zákon:} Vztlaková síla $F_{\mathrm{vz}} = V_{\mathrm{ponor}} \rho_{\mathrm{kap}} g$ se rovná tíze vytlačené kapaliny. Srovnání hustoty tělesa $\rho_t$ a kapaliny $\rho$:
+  \begin{itemize}
+    \item $\rho_t > \rho \Rightarrow$ těleso \textbf{klesá ke dnu}; \quad $\rho_t = \rho \Rightarrow$ \textbf{vznáší se};
+    \item $\rho_t < \rho \Rightarrow$ \textbf{plove} na hladině a podíl ponořeného objemu je $\dfrac{V_{\mathrm{ponor}}}{V} = \dfrac{\rho_t}{\rho}$.
+  \end{itemize}
+  \item \textbf{Rovnice kontinuity ($S_1 v_1 = S_2 v_2$):} Důsledek \textbf{zákona zachování hmotnosti} (objemový tok $Q_V = Sv = \text{konst.}$ pro nestlačitelnou kapalinu). \textbf{Platí i pro viskózní (reálnou) nestlačitelnou kapalinu!} Pro kruhovou trubici ($S = \pi r^2$): zmenší-li se poloměr/průměr $k$-krát, průřez $S$ klesne $k^2$-krát a rychlost $v$ vzroste \textbf{$k^2$-krát} (poloměr $2\times$ menší $\Rightarrow$ rychlost $4\times$ větší).
+  \item \textbf{Bernoulliho rovnice ($\frac{1}{2}\rho v^2 + \rho g h + p = \text{konst.}$):} Důsledek \textbf{zákona zachování mechanické energie} pro \textbf{ideální kapalinu} (pro viskózní kapalinu \textbf{neplatí}, protože vnitřní tření mění mechanickou energii na teplo). \textit{Důsledek pro vodorovnou trubici:} v zúženém místě roste rychlost $v$, a proto \textbf{klesá tlak $p$} (hydrodynamické paradoxon, vztlak na křídle, rozprašovač).
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92, >=Stealth]
+  % Vodorovna Venturiho trubice
+  \fill[cyan!12]
+    (0,0) -- (2.4,0) -- (3.2,0.45) -- (5.8,0.45) -- (6.6,0) -- (9,0)
+    -- (9,1.8) -- (6.6,1.8) -- (5.8,1.35) -- (3.2,1.35) -- (2.4,1.8) -- (0,1.8) -- cycle;
+  % Prurezy (kresleno pod sipkami a popisky)
+  \draw[dashed, gray] (1.2,0) -- (1.2,1.8);
+  \draw[dashed, gray] (4.5,0.45) -- (4.5,1.35);
+  % Steny trubice
+  \draw[thick] (0,0) -- (2.4,0) -- (3.2,0.45) -- (5.8,0.45) -- (6.6,0) -- (9,0);
+  \draw[thick] (0,1.8) -- (1.0,1.8) (1.4,1.8) -- (2.4,1.8) -- (3.2,1.35) -- (4.3,1.35) (4.7,1.35) -- (5.8,1.35) -- (6.6,1.8) -- (9,1.8);
+  % Manometr 1
+  \fill[cyan!25] (1.0,1.8) rectangle (1.4,3.1);
+  \draw[thick] (1.0,1.8) -- (1.0,3.4) (1.4,1.8) -- (1.4,3.4);
+  \draw[thick, blue!70!black] (1.0,3.1) -- (1.4,3.1);
+  \node[right, font=\footnotesize] at (1.45,2.7) {$p_1$ (vyšší)};
+  % Manometr 2
+  \fill[cyan!25] (4.3,1.35) rectangle (4.7,2.05);
+  \draw[thick] (4.3,1.35) -- (4.3,3.4) (4.7,1.35) -- (4.7,3.4);
+  \draw[thick, blue!70!black] (4.3,2.05) -- (4.7,2.05);
+  \node[right, font=\footnotesize] at (4.75,2.0) {$p_2$ (nižší)};
+  % Rychlosti s podkladem
+  \draw[->, very thick, blue!75!black] (0.5,1.0) -- (1.9,1.0);
+  \node[below=2pt, font=\footnotesize, blue!75!black, fill=cyan!12, inner sep=1.5pt] at (1.2,1.0) {$v_1$ (menší)};
+  \draw[->, very thick, red!75!black] (3.4,1.0) -- (5.6,1.0);
+  \node[below=2pt, font=\footnotesize, red!75!black, fill=cyan!12, inner sep=1.5pt] at (4.5,1.0) {$v_2$ (větší)};
+  % Popisky prurezu
+  \node[below, font=\footnotesize] at (1.2,-0.1) {$S_1$};
+  \node[below, font=\footnotesize] at (4.5,0.35) {$S_2 < S_1$};
+  % Popis dole
+  \node[font=\footnotesize] at (4.5,-1.0) {Kontinuita: $S_1 v_1 = S_2 v_2$ \quad $|$ \quad Bernoulli: $\frac{1}{2}\rho v_1^2 + p_1 = \frac{1}{2}\rho v_2^2 + p_2$};
+\end{tikzpicture}
+\end{center}
+
+% ==============================================================================
+\section*{Bonus: Jaderná fyzika (z prezentace)}
+\addcontentsline{toc}{section}{Bonus: Jaderná fyzika}
+% ==============================================================================
+
+\begin{itemize}
+  \item \textbf{Druhy radioaktivního záření:} $\alpha$ (jádra helia ${}^4_2\mathrm{He}$), $\beta^-$ (elektrony), $\beta^+$ (pozitrony), neutronové záření -- vše \textbf{částicové (korpuskulární)}; pouze \textbf{$\gamma$ záření} je \textbf{elektromagnetické vlnění} (fotony vysoké energie).
+  \item \textbf{Rozpadový zákon:} $N = N_0 e^{-\lambda t}$, poločas rozpadu $T_{1/2} = \frac{\ln 2}{\lambda}$ (doba, za kterou se rozpadne polovina jader), aktivita $A = \lambda N$ (počet rozpadů za sekundu, jednotka becquerel $[\mathrm{Bq}]$).
+  \item \textbf{Aplikace z přednášky:}
+  \begin{itemize}
+    \item \textit{Radiokarbonové datování (${}^{14}\mathrm{C}$):} $T_{1/2} = 5730$ let, použitelné pro organické vzorky do cca $40\,000$ let (nutná kalibrace).
+    \item \textit{Radioaktivní rovnováha:} odhalování padělků obrazů (případ H. van Meegerena) -- v olovnaté bělobě se po vytěžení rudy naruší rovnováha v uranové řadě; u nového padělku je aktivita ${}^{210}\mathrm{Po}$ mnohem větší než ${}^{226}\mathrm{Ra}$, u starého obrazu je poměr blízko $1$.
+    \item \textit{Neutronová aktivační analýza (NAA):} ostřelování vzorku neutrony a měření charakteristického $\gamma$-záření k určení stopových prvků (vyšetřování otravy Napoleona arsenem, analýza složení kulek u atentátu na JFK).
+  \end{itemize}
+\end{itemize}
+
+\end{document}
